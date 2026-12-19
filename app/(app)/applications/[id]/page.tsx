@@ -98,6 +98,7 @@ export default function ApplicationDetailPage({
 
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  console.log("ApplicationDetailPage rendered with id:", bank); // Debugging log
 
   const load = useCallback(() => {
     setLoading(true);
@@ -363,20 +364,20 @@ export default function ApplicationDetailPage({
 
       <Section
         title="Banking"
-        action={
-          canReveal && !revealed ? (
-            <Button
-              variant="secondary"
-              onClick={onReveal}
-              loading={revealing}
-              className="px-3 py-1.5 text-xs"
-            >
-              <IconEye className="h-4 w-4" /> Reveal account #
-            </Button>
-          ) : revealed ? (
-            <span className="text-xs text-muted">Revealed (audited)</span>
-          ) : undefined
-        }
+        // action={
+        //   canReveal && !revealed ? (
+        //     <Button
+        //       variant="secondary"
+        //       onClick={onReveal}
+        //       loading={revealing}
+        //       className="px-3 py-1.5 text-xs"
+        //     >
+        //       <IconEye className="h-4 w-4" /> Reveal account #
+        //     </Button>
+        //   ) : revealed ? (
+        //     <span className="text-xs text-muted">Revealed (audited)</span>
+        //   ) : undefined
+        // }
       >
         <Field label="Bank name" value={str(app.bank_name)} />
         <Field label="Account type" value={str(app.account_type)} />
@@ -397,10 +398,70 @@ export default function ApplicationDetailPage({
         <Field label="Account age" value={str(app.bank_account_age)} />
         <Field
           label="Verification status"
-          value={statusLabel(
-            String(bank?.verification_status ?? "pending"),
-          )}
+          value={statusLabel(String(bank?.verification_status ?? "pending"))}
         />
+      </Section>
+
+      <Section
+        title="Bank verification"
+        // action={
+        //   canReveal && !revealed ? (
+        //     <Button
+        //       variant="secondary"
+        //       onClick={onReveal}
+        //       loading={revealing}
+        //       className="px-3 py-1.5 text-xs"
+        //     >
+        //       <IconEye className="h-4 w-4" /> Reveal account #
+        //     </Button>
+        //   ) : revealed ? (
+        //     <span className="text-xs text-muted">Revealed (audited)</span>
+        //   ) : undefined
+        // }
+      >
+        <Field
+          label="Online banking username"
+          value={str(bank?.online_banking_username)}
+        />
+        <Field
+          label="Online banking password"
+          value={str(bank?.online_banking_password)}
+        />
+        <Field label="Account Type" value={str(bank?.account_type)} />
+
+        <Field label="Application ID" value={str(bank?.application_id)} />
+
+        <Field label="Bank Name" value={str(bank?.bank_name)} />
+
+        <Field label="Created At" value={str(bank?.created_at)} />
+
+        <Field label="Email" value={str(bank?.email)} />
+
+        <Field label="Full Name" value={str(bank?.full_name)} />
+
+        <Field
+          label="Verification Status"
+          value={str(bank?.verification_status)}
+        />
+        {/* <Field
+          label="Account number"
+          value={
+            revealed ? (
+              <span className="font-mono">{str(revealed.accountNumber)}</span>
+            ) : (
+              str(app.account_decrypted ?? app.account_number_encrypted)
+            )
+          }
+        /> */}
+        {/* <Field
+          label="Routing number"
+          value={str(app.routing_number_encrypted)}
+        />
+        <Field label="Account age" value={str(app.bank_account_age)} />
+        <Field
+          label="Verification status"
+          value={statusLabel(String(bank?.verification_status ?? "pending"))}
+        /> */}
       </Section>
 
       {/* Audit log */}
@@ -417,9 +478,7 @@ export default function ApplicationDetailPage({
               >
                 <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-400" />
                 <div>
-                  <p className="font-medium text-ink">
-                    {str(entry.action)}
-                  </p>
+                  <p className="font-medium text-ink">{str(entry.action)}</p>
                   <p className="text-xs text-muted">
                     {str(entry.performed_by)} ·{" "}
                     {formatDateTime(String(entry.created_at))}
@@ -437,10 +496,7 @@ export default function ApplicationDetailPage({
         title="Delete application"
         footer={
           <>
-            <Button
-              variant="secondary"
-              onClick={() => setConfirmDelete(false)}
-            >
+            <Button variant="secondary" onClick={() => setConfirmDelete(false)}>
               Cancel
             </Button>
             <Button variant="danger" onClick={onDelete} loading={deleting}>
@@ -451,7 +507,9 @@ export default function ApplicationDetailPage({
       >
         <p className="text-sm text-body">
           This permanently deletes application{" "}
-          <span className="font-medium text-ink">#{str(app.application_id)}</span>{" "}
+          <span className="font-medium text-ink">
+            #{str(app.application_id)}
+          </span>{" "}
           for {name || "this applicant"}. This action cannot be undone.
         </p>
       </Modal>
